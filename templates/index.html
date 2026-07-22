@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Alexa</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<style>
+    /* ---------- BODY ---------- */
+    body {
+        margin: 0;
+        font-family: 'Orbitron', sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+
+        /* Futuristic animated gradient background */
+        background: linear-gradient(135deg, #0a0a1a, #111133, #1a0033);
+        background-size: 400% 400%;
+        animation: bgAnimation 15s ease infinite;
+    }
+
+    @keyframes bgAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* ----------- Floating particles ----------- */
+    body::before, body::after {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background-image: radial-gradient(circle, rgba(0,255,255,0.15) 2px, transparent 2px);
+        background-size: 50px 50px;
+        animation: floatingDots 25s linear infinite;
+        pointer-events: none;
+    }
+    body::after {
+        animation-duration: 35s;
+        opacity: 0.3;
+    }
+
+    @keyframes floatingDots {
+        from { transform: translateY(0); }
+        to { transform: translateY(-300px); }
+    }
+
+    /* ----------- Neon grid overlay ----------- */
+    body::before {
+        top: 0;
+        left: 0;
+        opacity: 0.15;
+        background-image: 
+            linear-gradient(#00fff5 1px, transparent 1px),
+            linear-gradient(90deg, #ff00ff 1px, transparent 1px);
+        background-size: 70px 70px;
+        animation: gridMove 40s linear infinite;
+    }
+
+    @keyframes gridMove {
+        from { transform: translate(0,0); }
+        to { transform: translate(-200px,-200px); }
+    }
+
+    /* ---------- TITLE ---------- */
+    h1 {
+        position: relative;
+        z-index: 2;
+        margin-top: 20px;
+        font-size: 45px;
+        text-shadow: 0 0 15px #00fffc, 0 0 35px #ff00ff;
+        animation: glow 1.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #00fffc, 0 0 25px #ff00ff; }
+        to { text-shadow: 0 0 25px #00fffc, 0 0 50px #ff00ff; }
+    }
+
+    /* ---------- CHAT BOX ---------- */
+    #chat {
+        width: 90%;
+        max-width: 700px;
+        flex: 1;
+        background: rgba(0,0,0,0.55);
+        border-radius: 20px;
+        padding: 20px;
+        overflow-y: auto;
+        margin-top: 20px;
+        box-shadow: 0 0 30px #00faff, 0 0 10px #ff00ff;
+        backdrop-filter: blur(6px);
+        z-index: 2;
+    }
+
+    /* ---------- CHAT BUBBLES ---------- */
+    #chat p {
+        margin: 10px 0;
+        padding: 10px 15px;
+        border-radius: 15px;
+        max-width: 70%;
+        word-wrap: break-word;
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        animation: bubbleIn 0.4s forwards;
+    }
+
+    @keyframes bubbleIn {
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .user {
+        background: linear-gradient(120deg,#ff6ec7,#ffb3f5);
+        color: #000;
+        margin-left: auto;
+        text-align: right;
+        box-shadow: 0 0 15px #ff6ec7;
+    }
+
+    .bot {
+        background: linear-gradient(120deg,#00fffc,#00ffe0);
+        color: #000;
+        margin-right: auto;
+        text-align: left;
+        box-shadow: 0 0 15px #00fff5;
+    }
+
+    /* ---------- INPUT AREA ---------- */
+    #input-area {
+        display: flex;
+        width: 90%;
+        max-width: 700px;
+        margin: 20px 0;
+        z-index: 2;
+    }
+
+    #message {
+        flex: 1;
+        padding: 15px;
+        border-radius: 20px;
+        border: none;
+        font-size: 16px;
+        outline: none;
+        background: rgba(255,255,255,0.8);
+    }
+
+    button {
+        margin-left: 10px;
+        padding: 15px 20px;
+        border-radius: 20px;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        background: linear-gradient(45deg,#ff00ff,#00fffc);
+        color: #000;
+        font-weight: bold;
+        box-shadow: 0 0 15px #ff00ff, 0 0 30px #00fffc;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px #ff00ff, 0 0 45px #00fffc;
+    }
+
+    /* ---------- QUICK COMMANDS ---------- */
+    #buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+        z-index: 2;
+    }
+
+    .cmd-btn {
+        margin: 5px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        background: linear-gradient(45deg,#ff00ff,#00fffc);
+        border: none;
+        cursor: pointer;
+        color: #000;
+        font-weight: bold;
+        box-shadow: 0 0 15px #00fff5;
+        transition: 0.3s;
+    }
+
+    .cmd-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px #00fffc, 0 0 40px #ff00ff;
+    }
+    /* ===== SIDEBAR ===== */
+
+#sidebar{
+
+    position:fixed;
+    left:0;
+    top:0;
+    width:260px;
+    height:100vh;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(8px);
+    border-right:2px solid #00fff5;
+    overflow-y:auto;
+    padding:20px;
+    z-index:5;
+    box-shadow:0 0 20px #00fff5;
+}
+
+#sidebar h2{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+    text-shadow:
+        0 0 10px #00fff5,
+        0 0 20px #f710bd;
+         @keyframes glow {
+        from { text-shadow: 0 0 10px #00fffc, 0 0 25px #ff00ff; }
+        to { text-shadow: 0 0 25px #00fffc, 0 0 50px #ff00ff; }
+    }
+}
+
+.history-item{
+    background:rgba(15, 1, 43, 0.08);
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:15px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid rgba(0,255,255,0.2);
+}
+
+.history-item:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:
+        0 0 10px #00fff5,
+        0 0 20px #ff00ff;
+}
+
+.history-message{
+
+    color:#00fff5;
+
+    font-size:14px;
+
+    margin-bottom:5px;
+}
+
+.history-response{
+
+    color:#ffffff;
+
+    font-size:13px;
+}
+
+.history-time{
+    color:#bbbbbb;
+    font-size:11px;
+    margin-top:8px;
+}
+
+#logout-btn{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(45deg,#f30bcc,#00fff5);
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+#logout-btn:hover{
+    transform:scale(1.05);
+}
+/* ===== DELETE BUTTON ===== */
+
+.delete-btn{
+
+    margin-top:10px;
+
+    width:100%;
+
+    padding:8px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        45deg,
+        #ff0066,
+        #ff4da6
+    );
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+        0 0 10px #ff0066,
+        0 0 20px #ff4da6;
+}
+
+/* ===== CLEAR BUTTON ===== */
+
+#clear-btn{
+
+    width:100%;
+
+    margin-bottom:20px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:linear-gradient(
+        45deg,
+        #e64cc4,
+        #420983
+    );
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#clear-btn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+        0 0 15px rgb(216, 49, 194);
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+
+#sidebar::-webkit-scrollbar{
+
+    width:8px;
+}
+
+#sidebar::-webkit-scrollbar-thumb{
+
+    background:#00fff5;
+
+    border-radius:20px;
+}
+
+#sidebar::-webkit-scrollbar-track{
+
+    background:#111;
+}
+/* ===== SHIFT MAIN CONTENT ===== */
+
+h1,
+#chat,
+#input-area,
+#buttons{
+
+    margin-left:280px;
+}
+</style>
+</head>
+<body>
+<h1>🎧 PY ASSISTANT</h1>
+<div id="chat"></div>
+<div id="input-area">
+<input type="text" id="message" placeholder="Type your command..." />
+<button onclick="newChat()" style="background:#00fffc;">
+    + New Chat
+</button>
+<button onclick="sendMessage()">Send</button>
+<button onclick="recordVoice()">🎤</button>
+</div>
+<div id="buttons">
+<!-- <button class="cmd-btn" onclick="quickCommand('weather in Delhi')">Weather</button> -->
+<!-- <button class="cmd-btn" onclick="quickCommand('open notepad')">Open App</button> -->
+<button class="cmd-btn" onclick="askWeather()">Weather</button>
+<button class="cmd-btn" onclick="openAppMenu()">Open App</button>
+<button class="cmd-btn" onclick="quickCommand('joke')">Joke</button>
+<button class="cmd-btn" onclick="quickCommand('motivate')">Motivation</button>
+</div>
+<!-- ===== SIDEBAR ===== -->
+
+<div id="sidebar">
+
+    <h2>💬 History</h2>
+    <button id="clear-btn" onclick="clearHistory()">
+    Clear All
+</button>
+
+    <div id="history-list"></div>
+
+    <a href="/logout">
+        <button id="logout-btn">Logout</button>
+    </a>
+
+</div>
+<script>
+// Send message to Flask
+// ================= SEND MESSAGE =================
+async function sendMessage() {
+    let msg = document.getElementById('message').value;
+    if (msg.trim() === '') return;
+
+    addChat('user', msg);
+    document.getElementById('message').value = '';
+
+    try {
+        let response = await fetch('/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg })
+        });
+
+        let data = await response.json();
+        addChat('bot', data.response);
+
+        // 🔥 IMPORTANT FIX: refresh history after every chat
+        loadHistory();
+
+    } catch (error) {
+        addChat('bot', 'Error: Could not connect to server.');
+        console.error(error);
+    }
+}
+
+// ================= CHAT UI =================
+function addChat(sender, text) {
+    let chat = document.getElementById('chat');
+    let p = document.createElement('p');
+    p.className = sender;
+
+    p.innerText = sender === 'user'
+        ? "You: " + text
+        : "Mini Alexa: " + text;
+
+    chat.appendChild(p);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+// ================= QUICK COMMANDS =================
+function quickCommand(cmd) {
+    document.getElementById('message').value = cmd;
+    sendMessage();
+}
+
+function askWeather() {
+    let city = prompt("Enter city name:");
+    if (city) quickCommand("weather in " + city);
+}
+
+function openAppMenu() {
+    let app = prompt("notepad, calculator, paint, camera, file, explorer, cmd");
+    if (app) quickCommand("open " + app);
+}
+
+// ================= VOICE =================
+function recordVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice not supported");
+        return;
+    }
+
+    let recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+
+    recognition.onresult = function (event) {
+        let speech = event.results[0][0].transcript;
+        document.getElementById('message').value = speech;
+        sendMessage();
+    };
+
+    recognition.start();
+}
+// ================= NEW CHAT =================
+function newChat() {
+    // clear chat window
+    document.getElementById('chat').innerHTML = '';
+
+    // clear input box
+    document.getElementById('message').value = '';
+
+    // optional welcome message
+    addChat('bot', 'New chat started 🚀 How can I help you?');
+
+    // scroll reset
+    document.getElementById('chat').scrollTop = 0;
+}
+// ================= HISTORY (FIXED) =================
+async function loadHistory() {
+    try {
+        let response = await fetch('/history');
+        let data = await response.json();
+
+        let historyList = document.getElementById('history-list');
+        historyList.innerHTML = '';
+
+        data.forEach(chat => {
+            let div = document.createElement('div');
+            div.className = 'history-item';
+
+            div.innerHTML = `
+                <div class="history-message">🧑 ${chat.message}</div>
+                <div class="history-response">🤖 ${chat.response}</div>
+                <div class="history-time">⏰ ${chat.time}</div>
+                <button class="delete-btn" onclick="deleteChat(${chat.id})">
+                    Delete
+                </button>
+            `;
+
+            historyList.appendChild(div);
+        });
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// ================= DELETE SINGLE CHAT =================
+async function deleteChat(chatId) {
+    try {
+        await fetch(`/delete_chat/${chatId}`, {
+            method: "DELETE"
+        });
+
+        loadHistory();
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// ================= CLEAR ALL HISTORY =================
+async function clearHistory() {
+    let confirmDelete = confirm("Delete all chat history?");
+    if (!confirmDelete) return;
+
+    try {
+        await fetch("/clear_history", {
+            method: "DELETE"
+        });
+
+        loadHistory();
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// ================= AUTO LOAD =================
+window.onload = function () {
+    loadHistory();
+};
+</script>
+</body>
+</html>

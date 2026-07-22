@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - PY Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Orbitron',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background: linear-gradient(135deg,#0a0a1a,#111133,#1a0033);
+    background-size:400% 400%;
+    animation:bgAnimation 15s ease infinite;
+}
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+        linear-gradient(#00fff5 1px, transparent 1px),
+        linear-gradient(90deg,#ff00ff 1px, transparent 1px);
+    background-size:70px 70px;
+    opacity:0.15;
+    animation:gridMove 40s linear infinite;
+}
+
+@keyframes gridMove{
+    from{transform:translate(0,0);}
+    to{transform:translate(-200px,-200px);}
+}
+
+.login-box{
+    position:relative;
+    z-index:2;
+
+    width:350px;
+    padding:40px;
+
+    background:rgba(0,0,0,0.55);
+    border-radius:20px;
+
+    box-shadow:
+        0 0 25px #00faff,
+        0 0 15px #ff00ff;
+
+    backdrop-filter:blur(6px);
+
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:30px;
+
+    text-shadow:
+        0 0 15px #00fffc,
+        0 0 35px #ff00ff;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+
+    border:none;
+    outline:none;
+
+    border-radius:15px;
+
+    font-size:15px;
+
+    background:rgba(255,255,255,0.85);
+}
+
+button{
+    width:100%;
+    padding:15px;
+
+    margin-top:15px;
+
+    border:none;
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:bold;
+
+    background:linear-gradient(45deg,#ff00ff,#00fffc);
+
+    color:black;
+
+    box-shadow:
+        0 0 15px #ff00ff,
+        0 0 25px #00fffc;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+p{
+    margin-top:20px;
+    color:white;
+}
+
+a{
+    color:#00fffc;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>🔐 LOGIN</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="/register">Register</a>
+    </p>
+
+</div>
+
+</body>
+</html>
