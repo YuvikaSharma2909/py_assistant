@@ -172,10 +172,19 @@ User
 Add screenshots here:
 
 - 🔐 Login Page
+- <img width="780" height="538" alt="image" src="https://github.com/user-attachments/assets/5fa00203-e741-4162-a5a3-8eb0589502f8" />
+
 - 📝 Registration Page
+- <img width="549" height="524" alt="image" src="https://github.com/user-attachments/assets/19e6be58-5fa2-43e7-9e97-44b815c5b726" />
+
 - 🤖 Chat Interface
+- <img width="1359" height="652" alt="image" src="https://github.com/user-attachments/assets/a548bdc8-1db5-47ca-9aee-08515ea61ba2" />
+
 - 💬 Chat History Sidebar
+- <img width="297" height="701" alt="image" src="https://github.com/user-attachments/assets/4fe94f36-7358-442a-b96b-dcec82bcb963" />
+
 - 🧠 AI Conversation
+<img width="812" height="615" alt="image" src="https://github.com/user-attachments/assets/6ae6530c-fd5b-4b91-b230-3feaa4f4a5c6" />
 
 ---
 
